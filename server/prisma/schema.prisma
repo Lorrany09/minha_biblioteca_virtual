@@ -1,13 +1,19 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "mysql"
+}
+
+model Livro {
+  id        Int      @id @default(autoincrement())
+  titulo    String   @db.VarChar(255)
+  autor     String   @db.VarChar(255)
+  avaliacao String   @db.Text
+  estrelas  Int
+  capa      String?  @db.VarChar(255)
+  criadoEm  DateTime @default(now())
+
+  @@map("livros")
 }
