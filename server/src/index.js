@@ -1,18 +1,19 @@
-import "dotenv/config";
 import express from "express";
 import cors from "cors";
+import path from "path";
+import livroRoutes from "./routes/livroRoutes.js";
 
 const app = express();
 
-app.use(cors());
+app.use(cors({ origin: "http://localhost:5173" })); // porta padrão do Vite
 app.use(express.json());
+app.use("/uploads", express.static(path.resolve("uploads")));
 
-app.get("/health", (req, res) => {
-  res.json({ status: "ok" });
+app.use(livroRoutes);
+
+// captura erros do multer (formato inválido, arquivo grande demais)
+app.use((err, req, res, next) => {
+    res.status(400).json({ message: err.message });
 });
 
-const PORT = process.env.PORT || 3000;
-
-app.listen(PORT, () => {
-  console.log(`Servidor rodando na porta ${PORT}`);
-});
+app.listen(3000, () => console.log("Servidor rodando na porta 3000"));
