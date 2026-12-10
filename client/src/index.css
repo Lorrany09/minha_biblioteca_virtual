@@ -1,1 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer+SC&display=swap');
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+    --corPrimaria: #fc32b2;
+    --corSecundaria: #feb7e5;
+    --corTerciaria: #407e32;
+    --imagem-fundo: url("./assets/flores.jpg");
+    --corTexto: black;
+}
+
+.dark {
+    --corPrimaria: #960000;
+    --corSecundaria: #303030;
+    --corTerciaria: #5d0e0e;
+    --imagem-fundo: url("./assets/estrelas.png");
+    --corTexto: white;
+}
+
+@theme inline {
+    --color-corPrimaria: var(--corPrimaria);
+    --color-corSecundaria: var(--corSecundaria);
+    --color-corTerciaria: var(--corTerciaria);
+    --color-corTexto: var(--corTexto);
+    --font-sans: "IM Fell Great Primer SC", serif;
+}
+
+@layer components {
+    .input-padrao {
+        @apply bg-corSecundaria overflow-hidden resize-none w-full appearance-none rounded-lg p-3 pl-3 outline-none;
+    }
+    .fundo-imagem {
+        background-image: var(--imagem-fundo);
+        @apply bg-cover bg-center bg-no-repeat;
+    }
+}

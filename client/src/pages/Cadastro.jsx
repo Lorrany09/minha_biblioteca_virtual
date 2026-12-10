@@ -58,45 +58,43 @@ export function Cadastro() {
         }
     };
 
-    const inputClass = "bg-white overflow-hidden resize-none w-full appearance-none rounded-lg p-3 pl-3 outline-none";
-
     return (
-        <main className="bg-[#fad7fa] flex-1 flex flex-col items-start p-4">
+        <main className="fundo-imagem w-full flex flex-col items-start p-4 text-corTexto">
             <div className="flex mx-auto px-4 py-6 justify-center gap-40">
                 <div className="flex flex-col gap-4">
                     <InputFotoLivro value={capa} onChange={setCapa} />
                     <div>
-                        <label htmlFor="titulo" className="mb-1 font-medium">Título do livro</label>
+                        <label htmlFor="titulo" className="mb-1 font-bold">Título do livro</label>
                         <input
                             id="titulo"
                             type="text"
                             value={titulo}
                             onChange={(e) => setTitulo(e.target.value)}
-                            className={inputClass}
+                            className="input-padrao"
                         />
                     </div>
                     <div>
-                        <label htmlFor="autor" className="mb-1 font-medium">Autor</label>
+                        <label htmlFor="autor" className="mb-1 font-bold">Autor</label>
                         <input
                             id="autor"
                             type="text"
                             value={autor}
                             onChange={(e) => setAutor(e.target.value)}
-                            className={inputClass}
+                            className="input-padrao"
                         />
                     </div>
                 </div>
                 <div className="flex flex-col gap-4 items-center">
                     <AvaliacaoEstrelas value={estrelas} onChange={setEstrelas} />
                     <div className="w-140">
-                        <label htmlFor="avaliacao" className="mb-1 font-medium">Avaliação sincera</label>
+                        <label htmlFor="avaliacao" className="mb-1 font-bold">Avaliação sincera</label>
                         <textarea
                             id="avaliacao"
                             rows="1"
                             value={avaliacao}
                             onChange={(e) => setAvaliacao(e.target.value)}
                             onInput={ajustarAltura}
-                            className={`${inputClass} min-h-80`}
+                            className="input-padrao min-h-80"
                         />
                     </div>
                     {erro && <p className="text-red-600 text-sm">{erro}</p>}
@@ -104,7 +102,7 @@ export function Cadastro() {
                     <button
                         onClick={handleEnviar}
                         disabled={enviando}
-                        className="bg-[#fc32b2] text-white w-36 rounded-full h-10 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                        className="bg-corPrimaria text-corTexto font-bold w-36 rounded-full h-10 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                         {enviando ? "Enviando..." : "Enviar"}
                     </button>
